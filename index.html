@@ -1,48 +1,127 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="utf-8">
-    <title>Display a map on a webpage</title>
-    <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no">
-    <link href="https://api.mapbox.com/mapbox-gl-js/v3.20.0/mapbox-gl.css" rel="stylesheet">
-    <script src="https://api.mapbox.com/mapbox-gl-js/v3.20.0/mapbox-gl.js"></script>
-        <style>
-            body { margin: 0; padding: 0; }
-            #map { position: absolute; top: 0; bottom: 0; width: 100%; }
-        </style>
+  <meta charset="utf-8" />
+  <title>Web Map Tile Sets</title>
+  <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no" />
+
+  <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+  <link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet" />
+
+  <style>
+    body {
+        margin: 0; padding: 0;
+    }
+
+    #map {
+        position: absolute; top: 0; bottom: 0; width: 100%;
+    }
+
+    #menu {
+      position: absolute;
+      background: white;
+      padding: 10px;
+      margin: 10px;
+      font-family: sans-serif;
+      z-index: 1;
+      border-radius: 5px;
+    }
+  </style>
 </head>
+
 <body>
+
+<div id="menu">
+  <strong>Layers</strong><br>
+  <label><input type="checkbox" id="ts1" checked> Basemap</label><br>
+  <label><input type="checkbox" id="ts2"> Thematic</label><br>
+  <label><input type="checkbox" id="ts3"> Combined</label><br>
+  <label><input type="checkbox" id="ts4"> Mapbox Theme</label>
+</div>
+
 <div id="map"></div>
+
 <script>
-    mapboxgl.accessToken = 'pk.eyJ1Ijoia2VpdGgxMjN1dyIsImEiOiJjbWl1aTVxanExcXZoM29wdWhwazh6eTh4In0.nZSVh_Rfj0JNqQyc0usoXQ';
+    mapboxgl.accessToken = 'pk.eyJ1Ijoia2VpdGgxMjN1dyIsImEiOiJjbW11MjFjZWgyN2JqMnlvZTlxenVoNWh1In0.asYAeCJ28rXANFeiiJlL-A';
+
     const map = new mapboxgl.Map({
-        container: 'map',
-        center: [-122.2021, 47.9789],
-        zoom: 9
+    container: 'map',
+    style: 'mapbox://styles/mapbox/light-v10',
+    center: [-122, 47.5],
+    zoom: 11
     });
 
     map.on('load', () => {
-        map.addSource('uw-tiles', {
-            type: 'raster',
-            tiles: [
-            'assets/{z}/{x}/{y}.png'
-            ],
-            tileSize: 256,
-            attribution: 'Map tiles designed by Bo Zhao'
-        });
-
-        map.addLayer({
-            id: 'uw',
-            type: 'raster',
-            source: 'uw-tiles',
-            layout: {
-            // 'visibility': 'none'
-            // Uncomment the line above to hide this layer on initial load.
-            // This is useful when you add multiple tile layers.
-            }
-        });
+    map.addSource('tileset1', {
+        type: 'raster',
+        tiles: ['assets/tileset_1/{z}/{x}/{y}.png'],
+        tileSize: 256
     });
-</script>
+
+    map.addLayer({
+        id: 'tileset1-layer',
+        type: 'raster',
+        source: 'tileset1'
+    });
+
+    map.addSource('tileset2', {
+        type: 'raster',
+        tiles: ['assets/tileset_2/{z}/{x}/{y}.png'],
+        tileSize: 256
+    });
+
+    map.addLayer({
+        id: 'tileset2-layer',
+        type: 'raster',
+        source: 'tileset2',
+        layout: { visibility: 'none' }
+    });
+
+    map.addSource('tileset3', {
+        type: 'raster',
+        tiles: ['assets/tileset_3/{z}/{x}/{y}.png'],
+        tileSize: 256
+    });
+
+    map.addLayer({
+        id: 'tileset3-layer',
+        type: 'raster',
+        source: 'tileset3',
+        layout: { visibility: 'none' }
+    });
+
+    map.addSource('tileset4', {
+        type: 'raster',
+        tiles: ['assets/tileset_4/{z}/{x}/{y}.png'],
+        tileSize: 256
+    });
+
+    map.addLayer({
+        id: 'tileset4-layer',
+        type: 'raster',
+        source: 'tileset4',
+        layout: { visibility: 'none' }
+    });
+
+    function toggleLayer(id, checkboxId) {
+        document.getElementById(checkboxId).addEventListener('change', function () {
+        map.setLayoutProperty(
+            id,
+            'visibility',
+            this.checked ? 'visible' : 'none'
+        );
+        });
+    }
+
+    toggleLayer('tileset1-layer', 'ts1');
+    toggleLayer('tileset2-layer', 'ts2');
+    toggleLayer('tileset3-layer', 'ts3');
+    toggleLayer('tileset4-layer', 'ts4');
+
+    map.addControl(new mapboxgl.NavigationControl());
+    map.addControl(new mapboxgl.ScaleControl());
+    });
+    </script>
 
 </body>
 </html>
