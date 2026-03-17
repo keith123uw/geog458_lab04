@@ -1,5 +1,5 @@
 ## Web Map URL
-https://your_github_username.github.io/your_repository_name/
+https://keith123uw.github.io/geog458_lab04/
 
 Geographic focus of this project is the Seattle metropolitan area, Washington
 
